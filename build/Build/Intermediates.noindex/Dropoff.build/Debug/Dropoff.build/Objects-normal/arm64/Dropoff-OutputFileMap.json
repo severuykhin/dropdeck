@@ -1,0 +1,129 @@
+{
+  "" : {
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/Dropoff-primary.dia",
+    "emit-module-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/Dropoff-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/Dropoff-primary-emit-module.dia",
+    "pch" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/Dropoff-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/Dropoff-primary.swiftdeps"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/AppDelegate.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/AppDelegate~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/DropoffApp.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/DropoffApp~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/MenuBar/ShelfPanel.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfPanel~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/MenuBar/StatusItemController.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/StatusItemController~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Model/ShelfItem.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfItem~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Model/ShelfStore.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfStore~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Services/LoginItemService.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/LoginItemService~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Services/PersistenceService.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/PersistenceService~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Views/EmptyShelfView.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/EmptyShelfView~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Views/FileRowView.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/FileRowView~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Views/ShelfHeaderView.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfHeaderView~partial.swiftmodule"
+  },
+  "/Users/i.severiukhin/projects/personal/dropover/Sources/Views/ShelfView.swift" : {
+    "const-values" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.swiftconstvalues",
+    "dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.d",
+    "diagnostics" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.dia",
+    "index-unit-output-path" : "/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.o",
+    "llvm-bc" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.bc",
+    "object" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.o",
+    "swift-dependencies" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView.swiftdeps",
+    "swiftmodule" : "/Users/i.severiukhin/projects/personal/dropover/build/Build/Intermediates.noindex/Dropoff.build/Debug/Dropoff.build/Objects-normal/arm64/ShelfView~partial.swiftmodule"
+  }
+}
