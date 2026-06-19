@@ -9,6 +9,8 @@ final class StatusItemController: NSObject {
     private let store: ShelfStore
     private let loginItem: LoginItemService
 
+    private var globalClickMonitor: Any?
+
     override init() {
         store = ShelfStore()
         loginItem = LoginItemService()
@@ -23,6 +25,14 @@ final class StatusItemController: NSObject {
         )
         panel.setRootView(rootView)
         configureButton()
+        startFollowingActiveScreen()
+    }
+
+    deinit {
+        if let monitor = globalClickMonitor {
+            NSEvent.removeMonitor(monitor)
+        }
+        NSWorkspace.shared.notificationCenter.removeObserver(self)
     }
 
     private func configureButton() {
@@ -49,37 +59,82 @@ final class StatusItemController: NSObject {
         panel.orderOut(nil)
     }
 
-    /// Привязываем окно под иконкой трея на ТЕКУЩЕМ активном экране.
-    /// В macOS строка меню (и иконка трея) переезжает на активный дисплей,
-    /// поэтому ориентируемся на фактические координаты иконки и обрезаем
-    /// по границам того экрана, где она сейчас находится.
-    private func positionPanel() {
+    // MARK: - Живое слежение за активным экраном
+
+    /// Пока полка открыта, переносим её на тот экран, где пользователь
+    /// что-то делает: клик по чужому окну или переключение приложения.
+    private func startFollowingActiveScreen() {
+        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .rightMouseDown]
+        ) { [weak self] _ in
+            self?.followActiveScreenIfNeeded()
+        }
+
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(appActivated),
+            name: NSWorkspace.didActivateApplicationNotification,
+            object: nil
+        )
+    }
+
+    @objc private func appActivated(_ note: Notification) {
+        followActiveScreenIfNeeded()
+    }
+
+    private func followActiveScreenIfNeeded() {
+        guard panel.isVisible, let mouseScreen = screenUnderMouse() else { return }
+        let panelScreen = NSScreen.screens.first { $0.frame.intersects(panel.frame) }
+        guard mouseScreen !== panelScreen else { return }
+
+        // Небольшая задержка: даём строке меню переехать на активный дисплей,
+        // чтобы иконка трея уже была на целевом экране.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            self?.positionPanel(preferredScreen: mouseScreen)
+        }
+    }
+
+    // MARK: - Позиционирование
+
+    /// Привязываем окно к иконке трея, либо (если задан) к указанному экрану.
+    /// Если иконка на целевом экране — крепим прямо под неё; если нет
+    /// (общий меню-бар на двух мониторах) — к верхнему правому углу экрана.
+    private func positionPanel(preferredScreen: NSScreen? = nil) {
         guard let button = statusItem.button, let buttonWindow = button.window else { return }
         let buttonRect = button.convert(button.bounds, to: nil)
-        let screenRect = buttonWindow.convertToScreen(buttonRect)
+        let iconRect = buttonWindow.convertToScreen(buttonRect)
+        let iconScreen = NSScreen.screens.first {
+            $0.frame.contains(NSPoint(x: iconRect.midX, y: iconRect.midY))
+        }
 
-        let screen = activeScreen(forButtonRect: screenRect, buttonWindow: buttonWindow)
+        let target = preferredScreen
+            ?? iconScreen
+            ?? buttonWindow.screen
+            ?? NSScreen.main
+            ?? NSScreen.screens.first!
+        let visible = target.visibleFrame
 
-        var origin = NSPoint(
-            x: screenRect.midX - panel.frame.width / 2,
-            y: screenRect.minY - panel.frame.height - 6
-        )
+        var origin: NSPoint
+        if iconScreen === target {
+            origin = NSPoint(
+                x: iconRect.midX - panel.frame.width / 2,
+                y: iconRect.minY - panel.frame.height - 6
+            )
+        } else {
+            origin = NSPoint(
+                x: visible.maxX - panel.frame.width - 8,
+                y: visible.maxY - panel.frame.height - 6
+            )
+        }
 
-        let visible = screen.visibleFrame
         origin.x = min(max(origin.x, visible.minX + 8), visible.maxX - panel.frame.width - 8)
-        origin.y = max(origin.y, visible.minY + 8)
+        origin.y = min(max(origin.y, visible.minY + 8), visible.maxY - panel.frame.height - 6)
 
         panel.setFrameOrigin(origin)
     }
 
-    /// Экран, на котором сейчас находится иконка трея = активный экран.
-    /// Несколько запасных вариантов на случай, если что-то вернёт nil.
-    private func activeScreen(forButtonRect rect: NSRect, buttonWindow: NSWindow) -> NSScreen {
-        let anchor = NSPoint(x: rect.midX, y: rect.midY)
-        if let s = NSScreen.screens.first(where: { $0.frame.contains(anchor) }) { return s }
-        if let s = buttonWindow.screen { return s }
-        let mouse = NSEvent.mouseLocation
-        if let s = NSScreen.screens.first(where: { NSMouseInRect(mouse, $0.frame, false) }) { return s }
-        return NSScreen.main ?? NSScreen.screens.first ?? buttonWindow.screen!
+    private func screenUnderMouse() -> NSScreen? {
+        let p = NSEvent.mouseLocation
+        return NSScreen.screens.first { NSMouseInRect(p, $0.frame, false) }
     }
 }
