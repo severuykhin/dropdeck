@@ -1,7 +1,7 @@
-# Dropoff — команды сборки, запуска и раздачи.
+# Dropdeck — команды сборки, запуска и раздачи.
 # Список целей: make help
 
-APP_NAME    := Dropoff
+APP_NAME    := Dropdeck
 PROJECT     := $(APP_NAME).xcodeproj
 SCHEME      := $(APP_NAME)
 SPEC        := project.yml
@@ -20,10 +20,10 @@ XCODEBUILD  := xcodebuild -project $(PROJECT) -scheme $(SCHEME) -derivedDataPath
 ## help: показать список команд
 .PHONY: help
 help:
-	@echo "Dropoff — доступные команды:"
+	@echo "Dropdeck — доступные команды:"
 	@grep -E '^## ' $(MAKEFILE_LIST) | sed 's/^## /  make /'
 
-## generate: перегенерировать Dropoff.xcodeproj из project.yml (нужен xcodegen)
+## generate: перегенерировать Dropdeck.xcodeproj из project.yml (нужен xcodegen)
 .PHONY: generate
 generate:
 	@if command -v xcodegen >/dev/null 2>&1; then \
@@ -56,7 +56,7 @@ run: stop build
 stop:
 	@pkill -x $(APP_NAME) 2>/dev/null && echo "→ остановлено" || true
 
-## dist: собрать Release и упаковать в dist/Dropoff.zip для передачи
+## dist: собрать Release и упаковать в dist/Dropdeck.zip для передачи
 .PHONY: dist
 dist: release
 	@mkdir -p $(DIST)

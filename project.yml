@@ -1,6 +1,6 @@
-name: Dropoff
+name: Dropdeck
 options:
-  bundleIdPrefix: org.tarantool.dropoff
+  bundleIdPrefix: org.tarantool.dropdeck
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -10,14 +10,14 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
-    PRODUCT_NAME: Dropoff
+    PRODUCT_NAME: Dropdeck
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "-"
     ENABLE_HARDENED_RUNTIME: YES
 
 targets:
-  Dropoff:
+  Dropdeck:
     type: application
     platform: macOS
     sources:
@@ -26,7 +26,7 @@ targets:
       - path: Resources/Assets.xcassets
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: org.tarantool.dropoff
+        PRODUCT_BUNDLE_IDENTIFIER: org.tarantool.dropdeck
         INFOPLIST_FILE: Resources/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         COMBINE_HIDPI_IMAGES: YES

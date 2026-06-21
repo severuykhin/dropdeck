@@ -7,7 +7,7 @@ struct ShelfItemRecord: Codable {
     let addedAt: Date
 }
 
-/// Хранит полку в JSON: ~/Library/Application Support/Dropoff/shelf.json
+/// Хранит полку в JSON: ~/Library/Application Support/Dropdeck/shelf.json
 final class PersistenceService {
     private let fileURL: URL
 
@@ -15,7 +15,7 @@ final class PersistenceService {
         let base = FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first ?? FileManager.default.temporaryDirectory
-        let dir = base.appendingPathComponent("Dropoff", isDirectory: true)
+        let dir = base.appendingPathComponent("Dropdeck", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         fileURL = dir.appendingPathComponent("shelf.json")
     }

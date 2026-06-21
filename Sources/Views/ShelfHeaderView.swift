@@ -12,7 +12,7 @@ struct ShelfHeaderView: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text("Dropoff").font(.headline)
+            Text("Dropdeck").font(.headline)
 
             if count > 0 {
                 Text("\(count)")
@@ -39,7 +39,7 @@ struct ShelfHeaderView: View {
                     set: { _ in onToggleLogin() }
                 ))
                 Divider()
-                Button("Выйти из Dropoff", action: onQuit)
+                Button("Выйти из Dropdeck", action: onQuit)
             } label: {
                 Image(systemName: "gearshape")
                     .padding(4)

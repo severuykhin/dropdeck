@@ -41,7 +41,7 @@ final class StatusItemController: NSObject {
         guard let button = statusItem.button else { return }
         button.image = NSImage(
             systemSymbolName: "tray.and.arrow.down.fill",
-            accessibilityDescription: "Dropoff"
+            accessibilityDescription: "Dropdeck"
         )
         button.image?.isTemplate = true
         button.target = self

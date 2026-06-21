@@ -1,0 +1,378 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		013FC8185F5860C5BC01F130 /* DropdeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8C4B621EE865F734CF434F /* DropdeckApp.swift */; };
+		027380346EA6C93E6ECAC12B /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB2074AEC985448750BB1FBF /* StatusItemController.swift */; };
+		1A098AAABCD87412009082C2 /* PersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94A9335A5129F2B5279110E5 /* PersistenceService.swift */; };
+		573C9D5AE91ECF82C9D1F03D /* ShelfItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F71CFAD5CDA5F258D3B07CB /* ShelfItem.swift */; };
+		679DEA567CEE30760B7480CB /* ShelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC10E90CB3E583B344638F4 /* ShelfView.swift */; };
+		7506B20A0153E286A801F311 /* HoverButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D442CC9BF95876489EB02F /* HoverButtonStyle.swift */; };
+		813743AEA8AFEFEDE95B66D2 /* ShelfHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DB856318A6A731A0C89018F /* ShelfHeaderView.swift */; };
+		8141EAFE376E453DADCBE839 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E255BDE8EFA8A04423330FF /* AppDelegate.swift */; };
+		9571CD248E2C91A38014EB51 /* LoginItemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DA4BC4AFBAB23A42055692 /* LoginItemService.swift */; };
+		A4180DAF05BE8BCB20BD9CE9 /* FileRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C17D4EBB3D7FE7FC9F780B /* FileRowView.swift */; };
+		B446A108F11DC913714D33C5 /* PanelState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F75E42D36A1B359C428198 /* PanelState.swift */; };
+		C5F15FC558E7F189500DFB68 /* ShelfStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA64CAAC6EAD9C01F8C80031 /* ShelfStore.swift */; };
+		E6FACC58A244E104F3FBE192 /* EmptyShelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF395B96EF0A635E3729511 /* EmptyShelfView.swift */; };
+		EEC6671769B1713D7A5A9A6B /* ShelfPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8766E096B34B1E92A4E166F6 /* ShelfPanel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0AF395B96EF0A635E3729511 /* EmptyShelfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyShelfView.swift; sourceTree = "<group>"; };
+		0F71CFAD5CDA5F258D3B07CB /* ShelfItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfItem.swift; sourceTree = "<group>"; };
+		11DA4BC4AFBAB23A42055692 /* LoginItemService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemService.swift; sourceTree = "<group>"; };
+		1AC10E90CB3E583B344638F4 /* ShelfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfView.swift; sourceTree = "<group>"; };
+		1E255BDE8EFA8A04423330FF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1F8C4B621EE865F734CF434F /* DropdeckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropdeckApp.swift; sourceTree = "<group>"; };
+		78C17D4EBB3D7FE7FC9F780B /* FileRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileRowView.swift; sourceTree = "<group>"; };
+		7DB856318A6A731A0C89018F /* ShelfHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfHeaderView.swift; sourceTree = "<group>"; };
+		8766E096B34B1E92A4E166F6 /* ShelfPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfPanel.swift; sourceTree = "<group>"; };
+		94A9335A5129F2B5279110E5 /* PersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceService.swift; sourceTree = "<group>"; };
+		A6E8491F3F240EDD311579C5 /* Dropdeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dropdeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2F75E42D36A1B359C428198 /* PanelState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelState.swift; sourceTree = "<group>"; };
+		E3D442CC9BF95876489EB02F /* HoverButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverButtonStyle.swift; sourceTree = "<group>"; };
+		EA64CAAC6EAD9C01F8C80031 /* ShelfStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfStore.swift; sourceTree = "<group>"; };
+		EB2074AEC985448750BB1FBF /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0EAFD7D43E7B2D07BB708364 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0AF395B96EF0A635E3729511 /* EmptyShelfView.swift */,
+				78C17D4EBB3D7FE7FC9F780B /* FileRowView.swift */,
+				E3D442CC9BF95876489EB02F /* HoverButtonStyle.swift */,
+				7DB856318A6A731A0C89018F /* ShelfHeaderView.swift */,
+				1AC10E90CB3E583B344638F4 /* ShelfView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5822775810E7D5B9BB63A9E7 = {
+			isa = PBXGroup;
+			children = (
+				952F4D7891573F3E6BD62212 /* Sources */,
+				624778AE5DC74D70B17CCC1D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		624778AE5DC74D70B17CCC1D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A6E8491F3F240EDD311579C5 /* Dropdeck.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		952F4D7891573F3E6BD62212 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				1E255BDE8EFA8A04423330FF /* AppDelegate.swift */,
+				1F8C4B621EE865F734CF434F /* DropdeckApp.swift */,
+				9953D9EFDA2694D928553113 /* MenuBar */,
+				D82FB9CB70C8892C607AD18F /* Model */,
+				D28027BCD1C7101E0377F65A /* Services */,
+				0EAFD7D43E7B2D07BB708364 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9953D9EFDA2694D928553113 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				D2F75E42D36A1B359C428198 /* PanelState.swift */,
+				8766E096B34B1E92A4E166F6 /* ShelfPanel.swift */,
+				EB2074AEC985448750BB1FBF /* StatusItemController.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		D28027BCD1C7101E0377F65A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				11DA4BC4AFBAB23A42055692 /* LoginItemService.swift */,
+				94A9335A5129F2B5279110E5 /* PersistenceService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D82FB9CB70C8892C607AD18F /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				0F71CFAD5CDA5F258D3B07CB /* ShelfItem.swift */,
+				EA64CAAC6EAD9C01F8C80031 /* ShelfStore.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		79EDD28985E727D9B760AF75 /* Dropdeck */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5532D183B88163841F6A7E8C /* Build configuration list for PBXNativeTarget "Dropdeck" */;
+			buildPhases = (
+				D7BD1F7F37CCA1C92E750D1F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Dropdeck;
+			packageProductDependencies = (
+			);
+			productName = Dropdeck;
+			productReference = A6E8491F3F240EDD311579C5 /* Dropdeck.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E6430AD9FCEF24D44777A701 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					79EDD28985E727D9B760AF75 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5802B4BA172BEF872F68B4C2 /* Build configuration list for PBXProject "Dropdeck" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5822775810E7D5B9BB63A9E7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 624778AE5DC74D70B17CCC1D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				79EDD28985E727D9B760AF75 /* Dropdeck */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D7BD1F7F37CCA1C92E750D1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8141EAFE376E453DADCBE839 /* AppDelegate.swift in Sources */,
+				013FC8185F5860C5BC01F130 /* DropdeckApp.swift in Sources */,
+				E6FACC58A244E104F3FBE192 /* EmptyShelfView.swift in Sources */,
+				A4180DAF05BE8BCB20BD9CE9 /* FileRowView.swift in Sources */,
+				7506B20A0153E286A801F311 /* HoverButtonStyle.swift in Sources */,
+				9571CD248E2C91A38014EB51 /* LoginItemService.swift in Sources */,
+				B446A108F11DC913714D33C5 /* PanelState.swift in Sources */,
+				1A098AAABCD87412009082C2 /* PersistenceService.swift in Sources */,
+				813743AEA8AFEFEDE95B66D2 /* ShelfHeaderView.swift in Sources */,
+				573C9D5AE91ECF82C9D1F03D /* ShelfItem.swift in Sources */,
+				EEC6671769B1713D7A5A9A6B /* ShelfPanel.swift in Sources */,
+				C5F15FC558E7F189500DFB68 /* ShelfStore.swift in Sources */,
+				679DEA567CEE30760B7480CB /* ShelfView.swift in Sources */,
+				027380346EA6C93E6ECAC12B /* StatusItemController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		204801EB80D17E69FC29E4FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.tarantool.dropdeck;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		4B6E15897B64970E530408FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.tarantool.dropdeck;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C0DC946BD5FCB06982097C32 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = Dropdeck;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F55FC3105A22C3311459C3C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = Dropdeck;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5532D183B88163841F6A7E8C /* Build configuration list for PBXNativeTarget "Dropdeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				204801EB80D17E69FC29E4FB /* Debug */,
+				4B6E15897B64970E530408FE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5802B4BA172BEF872F68B4C2 /* Build configuration list for PBXProject "Dropdeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DC946BD5FCB06982097C32 /* Debug */,
+				F55FC3105A22C3311459C3C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E6430AD9FCEF24D44777A701 /* Project object */;
+}

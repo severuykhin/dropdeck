@@ -22,7 +22,7 @@ final class LoginItemService: ObservableObject {
                 try SMAppService.mainApp.register()
             }
         } catch {
-            NSLog("Dropoff: не удалось переключить автозапуск: \(error)")
+            NSLog("Dropdeck: не удалось переключить автозапуск: \(error)")
         }
         refresh()
     }

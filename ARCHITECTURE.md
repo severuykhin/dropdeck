@@ -1,4 +1,4 @@
-# Dropoff — архитектура
+# Dropdeck — архитектура
 
 Технический дизайн под требования из [REQUIREMENTS.md](REQUIREMENTS.md).
 
@@ -52,7 +52,7 @@ SwiftUI `.onDrag` не даёт ни контроля над типом опер
 ## 2. Слои и модули
 
 ```
-DropoffApp (точка входа, @main)
+DropdeckApp (точка входа, @main)
 └── AppDelegate
     ├── задаёт .accessory (нет Dock-иконки)
     ├── StatusItemController        — NSStatusItem, клик → toggle панели
@@ -84,7 +84,7 @@ struct ShelfItem: Identifiable, Codable {
 - Иконка файла — `NSWorkspace.shared.icon(forFile:)`.
 
 ### Persistence
-- Файл: `~/Library/Application Support/Dropoff/shelf.json`.
+- Файл: `~/Library/Application Support/Dropdeck/shelf.json`.
 - Сохраняем массив `ShelfItem` (Codable → JSON) при каждом изменении.
 - Читаем при старте.
 
@@ -111,10 +111,10 @@ struct ShelfItem: Identifiable, Codable {
 ## 4. Структура исходников
 
 ```
-Dropoff/
+Dropdeck/
 ├── project.yml                 # описание проекта (XcodeGen) — см. §5
 ├── Sources/
-│   ├── DropoffApp.swift         # @main, App + NSApplicationDelegateAdaptor
+│   ├── DropdeckApp.swift         # @main, App + NSApplicationDelegateAdaptor
 │   ├── AppDelegate.swift
 │   ├── MenuBar/
 │   │   ├── StatusItemController.swift
@@ -151,7 +151,7 @@ Xcode 26.3 установлен. Файла `.xcodeproj` пока нет. Вар
   но более хрупко при изменениях.
 
 Сборка/запуск после генерации:
-`xcodebuild -scheme Dropoff -configuration Debug` или открыть в Xcode.
+`xcodebuild -scheme Dropdeck -configuration Debug` или открыть в Xcode.
 
 ---
 

@@ -1,8 +1,8 @@
-# Dropoff
+# Dropdeck
 
 Нативная macOS-утилита — **полка (shelf) для быстрого перемещения файлов
 через drag-and-drop**. Живёт в строке меню. Перетаскиваешь файл из Finder в
-окошко Dropoff — он «прилипает»; затем перетаскиваешь его оттуда в любое другое
+окошко Dropdeck — он «прилипает»; затем перетаскиваешь его оттуда в любое другое
 приложение (VS Code, мессенджер, папку). Удобно, когда нужно перенести файл
 между приложениями, не держа открытыми оба окна одновременно.
 
@@ -34,7 +34,7 @@
 
 ### Поведение
 1. Качаешь/находишь файл в Finder.
-2. Перетаскиваешь его в окошко Dropoff → строка с иконкой и именем.
+2. Перетаскиваешь его в окошко Dropdeck → строка с иконкой и именем.
 3. Идёшь в другое приложение и перетаскиваешь файл из полки туда → копия.
 4. Элемент пропадает из полки после переноса.
 
@@ -53,7 +53,7 @@
 ### Где хранятся данные
 Полка сохраняется в JSON:
 ```
-~/Library/Application Support/Dropoff/shelf.json
+~/Library/Application Support/Dropdeck/shelf.json
 ```
 Хранятся только ссылки (bookmarks) и даты добавления — не содержимое файлов.
 Сбросить полку: `make reset` (или удалить этот файл).
@@ -66,7 +66,7 @@
 - **Xcode 26** (или новее) с инструментами командной строки.
 - **[XcodeGen](https://github.com/yonaskolb/XcodeGen)** — генерирует `.xcodeproj`
   из `project.yml`. Установка: `brew install xcodegen`.
-  > Файл `Dropoff.xcodeproj` закоммичен, поэтому открыть и собрать проект можно
+  > Файл `Dropdeck.xcodeproj` закоммичен, поэтому открыть и собрать проект можно
   > и без XcodeGen. XcodeGen нужен, только если меняешь состав файлов/настройки
   > через `project.yml` и хочешь перегенерировать проект (`make generate`).
 
@@ -81,9 +81,9 @@
 | `make run` | Собрать Debug и запустить приложение |
 | `make build` | Собрать Debug |
 | `make release` | Собрать Release |
-| `make dist` | Собрать Release и упаковать в `dist/Dropoff.zip` для передачи |
+| `make dist` | Собрать Release и упаковать в `dist/Dropdeck.zip` для передачи |
 | `make install` | Собрать Release и установить в `/Applications` |
-| `make generate` | Перегенерировать `Dropoff.xcodeproj` из `project.yml` |
+| `make generate` | Перегенерировать `Dropdeck.xcodeproj` из `project.yml` |
 | `make open` | Открыть проект в Xcode |
 | `make stop` | Завершить запущенное приложение |
 | `make clean` | Удалить каталог сборки `build/` |
@@ -98,11 +98,11 @@ make run
 ### Вручную, без Makefile
 ```sh
 xcodegen generate                      # если меняли project.yml
-xcodebuild -project Dropoff.xcodeproj \
-           -scheme Dropoff \
+xcodebuild -project Dropdeck.xcodeproj \
+           -scheme Dropdeck \
            -configuration Debug \
            -derivedDataPath build build
-open build/Build/Products/Debug/Dropoff.app
+open build/Build/Products/Debug/Dropdeck.app
 ```
 
 ---
@@ -112,7 +112,7 @@ open build/Build/Products/Debug/Dropoff.app
 ```
 dropover/
 ├── project.yml                 # описание проекта для XcodeGen
-├── Dropoff.xcodeproj           # сгенерированный проект (закоммичен)
+├── Dropdeck.xcodeproj           # сгенерированный проект (закоммичен)
 ├── Makefile                    # команды сборки/запуска/раздачи
 ├── README.md                   # этот файл
 ├── ARCHITECTURE.md             # технический дизайн
@@ -121,7 +121,7 @@ dropover/
 │   ├── Info.plist              # LSUIElement = YES (без Dock-иконки)
 │   └── Assets.xcassets         # иконка приложения
 └── Sources/
-    ├── DropoffApp.swift         # точка входа (@main)
+    ├── DropdeckApp.swift         # точка входа (@main)
     ├── AppDelegate.swift        # .accessory, поднимает StatusItemController
     ├── MenuBar/
     │   ├── StatusItemController.swift  # иконка трея, позиционирование, мультимонитор
@@ -145,17 +145,17 @@ dropover/
 
 Собери архив:
 ```sh
-make dist        # → dist/Dropoff.zip
+make dist        # → dist/Dropdeck.zip
 ```
 
 ⚠️ Приложение подписано **ad-hoc** (без сертификата Apple Developer и без
 нотаризации). На чужом Mac первый запуск заблокирует Gatekeeper. Коллеге нужно
 **один раз** сделать любое из:
 
-- Правый клик по `Dropoff.app` → **Open** → ещё раз **Open** в диалоге.
+- Правый клик по `Dropdeck.app` → **Open** → ещё раз **Open** в диалоге.
 - Или снять карантин в терминале:
   ```sh
-  xattr -dr com.apple.quarantine /путь/к/Dropoff.app
+  xattr -dr com.apple.quarantine /путь/к/Dropdeck.app
   ```
 
 Для «настоящей» раздачи без этих плясок нужны **Developer ID + нотаризация**
@@ -167,7 +167,7 @@ make dist        # → dist/Dropoff.zip
 
 - Язык Swift в проекте — режим **5.0** (компилятор Xcode 26), чтобы не упираться
   в строгую concurrency-диагностику Swift 6 на раннем этапе.
-- Bundle ID: `org.tarantool.dropoff`.
+- Bundle ID: `org.tarantool.dropdeck`.
 - Если `brew install xcodegen` не качается из-за корпоративного прокси
   (блокировка `ghcr.io`/`objects.githubusercontent.com`) — собирай через
-  закоммиченный `Dropoff.xcodeproj`, XcodeGen для сборки не обязателен.
+  закоммиченный `Dropdeck.xcodeproj`, XcodeGen для сборки не обязателен.
