@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 struct ShelfView: View {
     @ObservedObject var store: ShelfStore
     @ObservedObject var loginItem: LoginItemService
+    @ObservedObject var panelState: PanelState
     let onClose: () -> Void
 
     @State private var isTargeted = false
@@ -23,7 +24,7 @@ struct ShelfView: View {
             Divider()
             content
         }
-        .frame(width: 320, height: 420)
+        .frame(width: 224, height: 294)
         .background(.regularMaterial)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
@@ -31,6 +32,8 @@ struct ShelfView: View {
                 .strokeBorder(isTargeted ? Color.accentColor : Color.primary.opacity(0.08),
                               lineWidth: isTargeted ? 2 : 1)
         )
+        .scaleEffect(panelState.isOpen ? 1 : 0.96, anchor: .top)
+        .animation(.easeOut(duration: 0.15), value: panelState.isOpen)
         .onDrop(of: [.fileURL], isTargeted: $isTargeted) { providers in
             handleDrop(providers)
         }

@@ -10,9 +10,11 @@
 		2B2CCE621166A061E1F5A5B9 /* ShelfHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6D7A15A7B6EF75106E98C0 /* ShelfHeaderView.swift */; };
 		378A2E71C3E55E69D9FAF866 /* DropoffApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CEE67FA5DA8C07A7ABF0DA3 /* DropoffApp.swift */; };
 		49ED6860774758A685C0270F /* EmptyShelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE11C9AB636C023FF3CB43 /* EmptyShelfView.swift */; };
+		4A19069177912D32E16DC747 /* HoverButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A7E94F7DE4CCD669E0940FB /* HoverButtonStyle.swift */; };
 		4C73732BC12F0537F40CD84E /* ShelfPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E75482D5DC8705D09D47C8 /* ShelfPanel.swift */; };
 		4E8A9568F79841F5AA185E54 /* FileRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED01459690D9B797B6AD018 /* FileRowView.swift */; };
 		5087DA8ED5B1512A15E3AA0B /* LoginItemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9193EC533B165607B66F214B /* LoginItemService.swift */; };
+		7EA682C9F99EDAD3A9F8C12A /* PanelState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE827D7C42CBB405587F5DA /* PanelState.swift */; };
 		8E5DF969DB33561FB11F7159 /* ShelfStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7883BE856FD422496731E33 /* ShelfStore.swift */; };
 		97E3AE9135F5631D911274DE /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91985FA7765B8132A3DEFE55 /* StatusItemController.swift */; };
 		C20AD1554C2C6F3DC05970F5 /* ShelfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF24A6C0F58303E6A51E728B /* ShelfView.swift */; };
@@ -26,7 +28,9 @@
 		2B6D7A15A7B6EF75106E98C0 /* ShelfHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfHeaderView.swift; sourceTree = "<group>"; };
 		30E75482D5DC8705D09D47C8 /* ShelfPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelfPanel.swift; sourceTree = "<group>"; };
 		426D9F5254E30BAB06F28F1A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5CE827D7C42CBB405587F5DA /* PanelState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelState.swift; sourceTree = "<group>"; };
 		7B5397C5C9A8C9D6F1665FDB /* PersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceService.swift; sourceTree = "<group>"; };
+		8A7E94F7DE4CCD669E0940FB /* HoverButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverButtonStyle.swift; sourceTree = "<group>"; };
 		9193EC533B165607B66F214B /* LoginItemService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemService.swift; sourceTree = "<group>"; };
 		91985FA7765B8132A3DEFE55 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
 		9CEE67FA5DA8C07A7ABF0DA3 /* DropoffApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropoffApp.swift; sourceTree = "<group>"; };
@@ -61,6 +65,7 @@
 			children = (
 				C0BE11C9AB636C023FF3CB43 /* EmptyShelfView.swift */,
 				AED01459690D9B797B6AD018 /* FileRowView.swift */,
+				8A7E94F7DE4CCD669E0940FB /* HoverButtonStyle.swift */,
 				2B6D7A15A7B6EF75106E98C0 /* ShelfHeaderView.swift */,
 				EF24A6C0F58303E6A51E728B /* ShelfView.swift */,
 			);
@@ -86,6 +91,7 @@
 		6C96DB731F316FF810FEA3A8 /* MenuBar */ = {
 			isa = PBXGroup;
 			children = (
+				5CE827D7C42CBB405587F5DA /* PanelState.swift */,
 				30E75482D5DC8705D09D47C8 /* ShelfPanel.swift */,
 				91985FA7765B8132A3DEFE55 /* StatusItemController.swift */,
 			);
@@ -168,7 +174,9 @@
 				378A2E71C3E55E69D9FAF866 /* DropoffApp.swift in Sources */,
 				49ED6860774758A685C0270F /* EmptyShelfView.swift in Sources */,
 				4E8A9568F79841F5AA185E54 /* FileRowView.swift in Sources */,
+				4A19069177912D32E16DC747 /* HoverButtonStyle.swift in Sources */,
 				5087DA8ED5B1512A15E3AA0B /* LoginItemService.swift in Sources */,
+				7EA682C9F99EDAD3A9F8C12A /* PanelState.swift in Sources */,
 				D0534C50774E0DC9DF8ED9CC /* PersistenceService.swift in Sources */,
 				2B2CCE621166A061E1F5A5B9 /* ShelfHeaderView.swift in Sources */,
 				FF9AAD1FB43B591265DDD424 /* ShelfItem.swift in Sources */,

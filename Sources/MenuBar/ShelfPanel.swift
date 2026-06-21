@@ -7,7 +7,7 @@ import SwiftUI
 final class ShelfPanel: NSPanel {
     init() {
         super.init(
-            contentRect: NSRect(x: 0, y: 0, width: 320, height: 420),
+            contentRect: NSRect(x: 0, y: 0, width: 224, height: 294),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -29,7 +29,7 @@ final class ShelfPanel: NSPanel {
     func setRootView<Content: View>(_ view: Content) {
         let hosting = NSHostingView(rootView: view)
         hosting.autoresizingMask = [.width, .height]
-        hosting.frame = contentView?.bounds ?? NSRect(x: 0, y: 0, width: 320, height: 420)
+        hosting.frame = contentView?.bounds ?? NSRect(x: 0, y: 0, width: 224, height: 294)
         contentView = hosting
     }
 }

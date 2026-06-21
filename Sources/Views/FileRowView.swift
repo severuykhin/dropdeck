@@ -11,19 +11,28 @@ struct FileRowView: View {
     let onRemove: () -> Void
     let onDragSucceeded: () -> Void
 
+    @State private var hovering = false
+
+    private var backgroundOpacity: Double {
+        if item.isStale { return 0.02 }
+        return hovering ? 0.11 : 0.05
+    }
+
     var body: some View {
         DraggableFileItem(
             item: item,
             onRemove: onRemove,
-            onDragSucceeded: onDragSucceeded
+            onDragSucceeded: onDragSucceeded,
+            onHoverChange: { hovering = $0 }
         )
         .frame(maxWidth: .infinity)
         .frame(height: 36)
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Color.primary.opacity(item.isStale ? 0.02 : 0.05))
+                .fill(Color.primary.opacity(backgroundOpacity))
         )
         .opacity(item.isStale ? 0.5 : 1)
+        .animation(.easeOut(duration: 0.09), value: hovering)
     }
 }
 
@@ -32,13 +41,24 @@ struct DraggableFileItem: NSViewRepresentable {
     let item: ShelfItem
     let onRemove: () -> Void
     let onDragSucceeded: () -> Void
+    let onHoverChange: (Bool) -> Void
 
     func makeNSView(context: Context) -> DraggableItemNSView {
-        DraggableItemNSView(item: item, onRemove: onRemove, onDragSucceeded: onDragSucceeded)
+        DraggableItemNSView(
+            item: item,
+            onRemove: onRemove,
+            onDragSucceeded: onDragSucceeded,
+            onHoverChange: onHoverChange
+        )
     }
 
     func updateNSView(_ nsView: DraggableItemNSView, context: Context) {
-        nsView.update(item: item, onRemove: onRemove, onDragSucceeded: onDragSucceeded)
+        nsView.update(
+            item: item,
+            onRemove: onRemove,
+            onDragSucceeded: onDragSucceeded,
+            onHoverChange: onHoverChange
+        )
     }
 }
 
@@ -46,16 +66,24 @@ final class DraggableItemNSView: NSView, NSDraggingSource {
     private var item: ShelfItem
     private var onRemove: () -> Void
     private var onDragSucceeded: () -> Void
+    private var onHoverChange: (Bool) -> Void
 
     private let iconView = NSImageView()
     private let label = NSTextField(labelWithString: "")
     private let removeButton = NSButton()
     private var mouseDownEvent: NSEvent?
 
-    init(item: ShelfItem, onRemove: @escaping () -> Void, onDragSucceeded: @escaping () -> Void) {
+    private var tileTracking: NSTrackingArea?
+    private var buttonTracking: NSTrackingArea?
+
+    init(item: ShelfItem,
+         onRemove: @escaping () -> Void,
+         onDragSucceeded: @escaping () -> Void,
+         onHoverChange: @escaping (Bool) -> Void) {
         self.item = item
         self.onRemove = onRemove
         self.onDragSucceeded = onDragSucceeded
+        self.onHoverChange = onHoverChange
         super.init(frame: .zero)
         setupContent()
         applyItem()
@@ -64,10 +92,14 @@ final class DraggableItemNSView: NSView, NSDraggingSource {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func update(item: ShelfItem, onRemove: @escaping () -> Void, onDragSucceeded: @escaping () -> Void) {
+    func update(item: ShelfItem,
+                onRemove: @escaping () -> Void,
+                onDragSucceeded: @escaping () -> Void,
+                onHoverChange: @escaping (Bool) -> Void) {
         self.item = item
         self.onRemove = onRemove
         self.onDragSucceeded = onDragSucceeded
+        self.onHoverChange = onHoverChange
         applyItem()
     }
 
@@ -131,6 +163,52 @@ final class DraggableItemNSView: NSView, NSDraggingSource {
 
     @objc private func removeTapped() {
         onRemove()
+    }
+
+    // MARK: Hover
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+
+        if let t = tileTracking { removeTrackingArea(t) }
+        let tile = NSTrackingArea(
+            rect: .zero,
+            options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+            owner: self,
+            userInfo: ["zone": "tile"]
+        )
+        addTrackingArea(tile)
+        tileTracking = tile
+
+        if let b = buttonTracking { removeButton.removeTrackingArea(b) }
+        let button = NSTrackingArea(
+            rect: removeButton.bounds,
+            options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+            owner: self,
+            userInfo: ["zone": "button"]
+        )
+        removeButton.addTrackingArea(button)
+        buttonTracking = button
+    }
+
+    private func zone(of event: NSEvent) -> String {
+        (event.trackingArea?.userInfo?["zone"] as? String) ?? "tile"
+    }
+
+    override func mouseEntered(with event: NSEvent) {
+        if zone(of: event) == "button" {
+            removeButton.contentTintColor = .labelColor
+        } else {
+            onHoverChange(true)
+        }
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        if zone(of: event) == "button" {
+            removeButton.contentTintColor = .secondaryLabelColor
+        } else {
+            onHoverChange(false)
+        }
     }
 
     // Клики по крестику — кнопке (удаление); всё остальное — нам (перетаскивание).

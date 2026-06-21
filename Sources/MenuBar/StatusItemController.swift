@@ -8,6 +8,7 @@ final class StatusItemController: NSObject {
     private let panel: ShelfPanel
     private let store: ShelfStore
     private let loginItem: LoginItemService
+    private let panelState = PanelState()
 
     private var globalClickMonitor: Any?
 
@@ -21,6 +22,7 @@ final class StatusItemController: NSObject {
         let rootView = ShelfView(
             store: store,
             loginItem: loginItem,
+            panelState: panelState,
             onClose: { [weak self] in self?.hidePanel() }
         )
         panel.setRootView(rootView)
@@ -50,13 +52,32 @@ final class StatusItemController: NSObject {
         if panel.isVisible {
             hidePanel()
         } else {
-            positionPanel()
-            panel.makeKeyAndOrderFront(nil)
+            showPanel()
+        }
+    }
+
+    private func showPanel() {
+        panelState.isOpen = false          // старт из «свёрнутого» состояния
+        panel.alphaValue = 0
+        positionPanel()
+        panel.makeKeyAndOrderFront(nil)
+
+        // Прозрачность гасим/проявляем на уровне окна — это композитится на GPU
+        // и идёт плавно. Лёгкий scale отдаём SwiftUI.
+        NSAnimationContext.runAnimationGroup { ctx in
+            ctx.duration = 0.15
+            ctx.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            panel.animator().alphaValue = 1
+        }
+        DispatchQueue.main.async { [weak self] in
+            self?.panelState.isOpen = true
         }
     }
 
     private func hidePanel() {
+        panelState.isOpen = false
         panel.orderOut(nil)
+        panel.alphaValue = 1   // вернуть на случай следующего показа без анимации
     }
 
     // MARK: - Живое слежение за активным экраном

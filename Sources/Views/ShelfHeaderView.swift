@@ -8,6 +8,8 @@ struct ShelfHeaderView: View {
     let onQuit: () -> Void
     let onClose: () -> Void
 
+    @State private var gearHover = false
+
     var body: some View {
         HStack(spacing: 8) {
             Text("Dropoff").font(.headline)
@@ -27,7 +29,7 @@ struct ShelfHeaderView: View {
                 Button(action: onClearAll) {
                     Image(systemName: "trash")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(HoverIconButtonStyle())
                 .help("Очистить всё")
             }
 
@@ -40,16 +42,23 @@ struct ShelfHeaderView: View {
                 Button("Выйти из Dropoff", action: onQuit)
             } label: {
                 Image(systemName: "gearshape")
+                    .padding(4)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .fill(Color.primary.opacity(gearHover ? 0.12 : 0))
+                    )
             }
             .menuStyle(.borderlessButton)
             .menuIndicator(.hidden)
             .fixedSize()
+            .onHover { gearHover = $0 }
+            .animation(.easeOut(duration: 0.09), value: gearHover)
             .help("Настройки")
 
             Button(action: onClose) {
                 Image(systemName: "xmark")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(HoverIconButtonStyle())
             .help("Закрыть")
         }
         .padding(.horizontal, 12)
