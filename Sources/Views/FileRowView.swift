@@ -180,6 +180,8 @@ final class DraggableItemNSView: NSView, NSDraggingSource {
     func draggingSession(_ session: NSDraggingSession,
                          endedAt screenPoint: NSPoint,
                          operation: NSDragOperation) {
+        // Отпустили над своей же полкой — это «передумал», возвращаем как было.
+        if let window, window.frame.contains(screenPoint) { return }
         // Дроп принят (непустая операция, не "удаление в корзину") → убираем из полки.
         guard !operation.isEmpty, operation != .delete else { return }
         onDragSucceeded()
