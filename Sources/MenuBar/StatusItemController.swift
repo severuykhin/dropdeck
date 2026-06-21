@@ -38,6 +38,10 @@ final class StatusItemController: NSObject {
     }
 
     private func configureButton() {
+        // Запоминаем позицию иконки между перезапусками (положение, куда
+        // пользователь перетащил её ⌘-перетаскиванием, сохранится).
+        statusItem.autosaveName = "DropdeckStatusItem"
+
         guard let button = statusItem.button else { return }
         button.image = NSImage(
             systemSymbolName: "tray.and.arrow.down.fill",
