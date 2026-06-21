@@ -1,62 +1,60 @@
 import SwiftUI
 import AppKit
 
-/// Строка файла: перетаскиваемая область (иконка + имя) + кнопка удаления.
-/// Drag-out делает AppKit (NSDraggingSource) — это даёт контроль над операцией
-/// (всегда .copy) и колбэк завершения (удаляем элемент только при успешном дропе).
+/// Строка файла. Вся плашка целиком — перетаскиваемая область (drag-out),
+/// кроме кнопки-крестика, которая удаляет элемент.
+///
+/// Drag-out делает AppKit (NSDraggingSource): операция всегда `.copy`, а
+/// удаление из полки — в колбэке завершения, только при успешном дропе.
 struct FileRowView: View {
     let item: ShelfItem
     let onRemove: () -> Void
     let onDragSucceeded: () -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
-            DraggableFileItem(item: item, onDragSucceeded: onDragSucceeded)
-                .frame(height: 24)
-                .layoutPriority(1)
-
-            Button(action: onRemove) {
-                Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(.secondary)
-            }
-            .buttonStyle(.plain)
-            .help("Убрать из полки")
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        DraggableFileItem(
+            item: item,
+            onRemove: onRemove,
+            onDragSucceeded: onDragSucceeded
+        )
+        .frame(maxWidth: .infinity)
+        .frame(height: 36)
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(Color.primary.opacity(item.isStale ? 0.02 : 0.05))
         )
         .opacity(item.isStale ? 0.5 : 1)
-        .help(item.isStale ? "Файл недоступен (перемещён или удалён)" : item.url.path)
     }
 }
 
-/// AppKit-обёртка: иконка + имя файла, является источником перетаскивания.
+/// AppKit-обёртка: иконка + имя файла + крестик. Источник перетаскивания.
 struct DraggableFileItem: NSViewRepresentable {
     let item: ShelfItem
+    let onRemove: () -> Void
     let onDragSucceeded: () -> Void
 
     func makeNSView(context: Context) -> DraggableItemNSView {
-        DraggableItemNSView(item: item, onDragSucceeded: onDragSucceeded)
+        DraggableItemNSView(item: item, onRemove: onRemove, onDragSucceeded: onDragSucceeded)
     }
 
     func updateNSView(_ nsView: DraggableItemNSView, context: Context) {
-        nsView.update(item: item, onDragSucceeded: onDragSucceeded)
+        nsView.update(item: item, onRemove: onRemove, onDragSucceeded: onDragSucceeded)
     }
 }
 
 final class DraggableItemNSView: NSView, NSDraggingSource {
     private var item: ShelfItem
+    private var onRemove: () -> Void
     private var onDragSucceeded: () -> Void
 
     private let iconView = NSImageView()
     private let label = NSTextField(labelWithString: "")
+    private let removeButton = NSButton()
     private var mouseDownEvent: NSEvent?
 
-    init(item: ShelfItem, onDragSucceeded: @escaping () -> Void) {
+    init(item: ShelfItem, onRemove: @escaping () -> Void, onDragSucceeded: @escaping () -> Void) {
         self.item = item
+        self.onRemove = onRemove
         self.onDragSucceeded = onDragSucceeded
         super.init(frame: .zero)
         setupContent()
@@ -66,30 +64,61 @@ final class DraggableItemNSView: NSView, NSDraggingSource {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func update(item: ShelfItem, onDragSucceeded: @escaping () -> Void) {
+    func update(item: ShelfItem, onRemove: @escaping () -> Void, onDragSucceeded: @escaping () -> Void) {
         self.item = item
+        self.onRemove = onRemove
         self.onDragSucceeded = onDragSucceeded
         applyItem()
     }
 
     private func setupContent() {
+        // Иконка — фиксированного размера, не сжимается.
         iconView.imageScaling = .scaleProportionallyUpOrDown
+        iconView.setContentHuggingPriority(.required, for: .horizontal)
+        iconView.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        // Имя в одну строку с обрезкой посередине; не распирает строку.
         label.lineBreakMode = .byTruncatingMiddle
+        label.maximumNumberOfLines = 1
+        label.cell?.truncatesLastVisibleLine = true
         label.font = .systemFont(ofSize: 12)
         label.allowsExpansionToolTips = true
+        label.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
-        let stack = NSStackView(views: [iconView, label])
+        // Кнопка удаления — крестик, фиксированного размера.
+        removeButton.image = NSImage(systemSymbolName: "xmark.circle.fill",
+                                     accessibilityDescription: "Убрать из полки")
+        removeButton.imagePosition = .imageOnly
+        removeButton.isBordered = false
+        removeButton.bezelStyle = .regularSquare
+        removeButton.setButtonType(.momentaryChange)
+        removeButton.contentTintColor = .secondaryLabelColor
+        removeButton.target = self
+        removeButton.action = #selector(removeTapped)
+        removeButton.toolTip = "Убрать из полки"
+        removeButton.setContentHuggingPriority(.required, for: .horizontal)
+        removeButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+        // Вью не навязывает SwiftUI собственную ширину под содержимое.
+        setContentHuggingPriority(.defaultLow, for: .horizontal)
+        setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
+        let stack = NSStackView(views: [iconView, label, removeButton])
         stack.orientation = .horizontal
         stack.spacing = 8
         stack.alignment = .centerY
+        stack.distribution = .fill
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)
 
         NSLayoutConstraint.activate([
             iconView.widthAnchor.constraint(equalToConstant: 18),
             iconView.heightAnchor.constraint(equalToConstant: 18),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: trailingAnchor),
+            removeButton.widthAnchor.constraint(equalToConstant: 16),
+            removeButton.heightAnchor.constraint(equalToConstant: 16),
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
+            stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
             stack.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
     }
@@ -97,12 +126,22 @@ final class DraggableItemNSView: NSView, NSDraggingSource {
     private func applyItem() {
         iconView.image = item.icon
         label.stringValue = item.displayName
+        toolTip = item.isStale ? "Файл недоступен (перемещён или удалён)" : item.url.path
     }
 
-    // Захватываем события сами, чтобы дочерние вью (иконка/текст) не перехватывали drag.
+    @objc private func removeTapped() {
+        onRemove()
+    }
+
+    // Клики по крестику — кнопке (удаление); всё остальное — нам (перетаскивание).
     override func hitTest(_ point: NSPoint) -> NSView? {
         let local = convert(point, from: superview)
-        return bounds.contains(local) ? self : nil
+        guard bounds.contains(local) else { return nil }
+        let buttonRect = removeButton.convert(removeButton.bounds, to: self)
+        if !removeButton.isHidden, buttonRect.insetBy(dx: -4, dy: -4).contains(local) {
+            return removeButton
+        }
+        return self
     }
 
     override func mouseDown(with event: NSEvent) {
